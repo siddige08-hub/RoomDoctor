@@ -1,0 +1,15 @@
+name: Build VST3
+on: [push, workflow_dispatch]
+jobs:
+  windows:
+    runs-on: windows-2022
+    steps:
+      - uses: actions/checkout@v4
+      - run: 7z x RoomDoctor.zip -opkg
+      - run: cmake -S pkg -B build -A x64
+      - run: cmake --build build --config Release --parallel
+      - uses: actions/upload-artifact@v4
+        with:
+          name: RoomDoctor-VST3
+          path: build/RoomDoctor_artefacts/Release/VST3
+          if-no-files-found: error
